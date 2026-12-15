@@ -595,7 +595,6 @@ function PortfolioApp() {
                 <p className="poster-line">{COPY.line[lang]}</p>
                 <div className="poster-meta">
                   <span className="status-sticker">{COPY.availabilitySticker[lang]}</span>
-                  <span className="poster-hint">{COPY.hint[lang]}</span>
                 </div>
                 {homeDropError && (
                   <p className="chroma-error" role="alert">

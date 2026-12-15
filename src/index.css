@@ -2379,6 +2379,18 @@ html[lang='ar'] .sp-card-body {
   display: block;
 }
 
+.sp-work-media-logo {
+  padding: 14px;
+}
+
+.sp-work-media-logo-tight {
+  padding: 6px;
+}
+
+.sp-work-media-logo img {
+  object-fit: contain;
+}
+
 .sp-work-fallback {
   font-family: var(--font-display);
   font-size: 20px;

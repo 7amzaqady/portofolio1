@@ -315,6 +315,7 @@ export const COPY = {
       role: { en: 'Visual identity', ar: 'الهوية البصرية' },
       status: { en: 'Self-initiated concept', ar: 'مشروع شخصي تصوري' },
       image: `${ASSET}blooms/cover.webp`,
+      workCover: 'assets/aistudio/Codex_Image_Sep_12__2026__09_43_19_PM_9ff0b265.png',
       heroImage: `${ASSET}blooms/packaging-cream.webp`,
       gallery: [
         `${ASSET}blooms/logo-main.webp`,
@@ -345,6 +346,7 @@ export const COPY = {
       title: { en: 'Qantra', ar: 'قنطرة' },
       role: { en: 'Visual identity & art direction', ar: 'الهوية البصرية والإدارة الفنية' },
       status: { en: 'Concept project', ar: 'مشروع تصوري' },
+      workCover: 'assets/aistudio/4cade598-d94b-4ce0-b892-68ad5d41a442_7ce8f095.png',
       images: [
         `${ASSET}qantra/poster-reading.webp`,
         `${ASSET}qantra/poster-cultural.webp`,

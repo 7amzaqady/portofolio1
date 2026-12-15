@@ -399,18 +399,17 @@ export function SectionPage({
             onClick={() => onNavigateTo('blooms')}
             data-work-item="blooms"
           >
-            <div className="sp-work-media" style={{ backgroundColor: '#103A2C' }}>
-              {!failedImages[blooms.image] ? (
+            <div className="sp-work-media sp-work-media-logo" style={{ backgroundColor: '#FEFEFE' }}>
+              {!failedImages[blooms.workCover] ? (
                 <img
-                  src={blooms.image}
+                  src={blooms.workCover}
                   alt={blooms.title[lang]}
                   loading="lazy"
                   decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={() => markFailed(blooms.image)}
+                  onError={() => markFailed(blooms.workCover)}
                 />
               ) : (
-                <span className="sp-work-fallback" style={{ color: '#F8F5EE' }}>
+                <span className="sp-work-fallback" style={{ color: '#103A2C' }}>
                   {blooms.title[lang]}
                 </span>
               )}
@@ -441,15 +440,14 @@ export function SectionPage({
             onClick={() => onNavigateTo('qantra')}
             data-work-item="qantra"
           >
-            <div className="sp-work-media" style={{ backgroundColor: '#0E2A47' }}>
-              {!failedImages[qantra.images[0]] ? (
+            <div className="sp-work-media sp-work-media-logo sp-work-media-logo-tight" style={{ backgroundColor: '#01335C' }}>
+              {!failedImages[qantra.workCover] ? (
                 <img
-                  src={qantra.images[0]}
+                  src={qantra.workCover}
                   alt={qantra.title[lang]}
                   loading="lazy"
                   decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={() => markFailed(qantra.images[0])}
+                  onError={() => markFailed(qantra.workCover)}
                 />
               ) : (
                 <span className="sp-work-fallback" style={{ color: '#B89B5E' }}>
