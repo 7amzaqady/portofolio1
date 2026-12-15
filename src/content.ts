@@ -3,8 +3,8 @@ export type ProjectWindowId = 'blooms' | 'qantra' | 'chromasnap';
 export type SectionPageId = 'profile' | 'resume' | 'talk' | 'hire' | 'services' | 'work';
 export type WindowId = SectionPageId | ProjectWindowId;
 
-export const ASSET = 'https://7amzaqady.github.io/Hamzaprotfolio/projects/';
-export const CV_URL = 'https://7amzaqady.github.io/Hamzaprotfolio/cv.pdf';
+export const ASSET = 'projects/';
+export const CV_URL = 'cv.pdf';
 export const CONTACT_EMAIL = '7amzaqady@gmail.com';
 export const WHATSAPP_DISPLAY = '+963 993 720 719';
 export const WHATSAPP_URL = 'https://wa.me/963993720719';
