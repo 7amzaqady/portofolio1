@@ -197,16 +197,6 @@ function PortfolioApp() {
   const runReelTransition = useCallback(
     (target: WindowId | null, options: { pushHistory: boolean; accentOverride?: string }) => {
       const color = resolveAccentColor(target, options.accentOverride);
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (reducedMotion) {
-        if (target === activePageRef.current) return;
-        syncHistory(target, options.pushHistory);
-        flushSync(() => {
-          setActivePage(target);
-        });
-        return;
-      }
 
       if (!transitionQueueRef.current.isBusy() && target === activePageRef.current) {
         return;
@@ -226,9 +216,8 @@ function PortfolioApp() {
         while (req && mountedRef.current) {
           if (req.target !== activePageRef.current) {
             const stage = stageRef.current;
-            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            if (prefersReduced || !stage || typeof stage.animate !== 'function') {
+            if (!stage || typeof stage.animate !== 'function') {
               syncHistory(req.target, req.pushHistory);
               flushSync(() => {
                 setActivePage(req!.target);
@@ -378,7 +367,7 @@ function PortfolioApp() {
   };
 
   const handleShellPointerMove = useCallback((event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType === 'touch') return;
     const shell = shellRef.current;
     if (!shell) return;
     const nx = Math.max(-1, Math.min(1, (event.clientX / window.innerWidth) * 2 - 1));

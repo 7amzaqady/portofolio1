@@ -447,12 +447,6 @@ html[lang='ar'] .poster-name {
   animation: windowPop 220ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .brutal-window {
-    animation: none;
-  }
-}
-
 .window-titlebar {
   display: flex;
   align-items: center;
@@ -1361,14 +1355,6 @@ html[lang='ar'] .home-drop-text {
   z-index: 25;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .key-wrap,
-  .word.is-keys-ready .key-wrap {
-    opacity: 1;
-    animation: none;
-  }
-}
-
 @keyframes pCalloutCycle {
   0%,
   12% {
@@ -1773,39 +1759,12 @@ html[lang='ar'] .open-cursor-disc {
   font-size: 13px;
 }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (hover: none), (pointer: coarse) {
   .open-cursor-disc {
     display: none;
   }
   .has-open-cursor {
     cursor: pointer;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-shape-inner,
-  .bg-shape svg,
-  .p-callout {
-    animation: none;
-  }
-
-  .bg-shape {
-    transform: none;
-    transition: none;
-  }
-
-  .key,
-  .cap,
-  .key-sticker,
-  .brutal-btn,
-  .wa-key-cap,
-  .name-sticker,
-  .top-action-btn,
-  .work-row,
-  .project-media-trigger,
-  .window-close,
-  .chroma-dropzone {
-    transition: none;
   }
 }
 

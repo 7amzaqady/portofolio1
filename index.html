@@ -621,13 +621,6 @@
           right: 16px;
         }
       }
-
-      @media (prefers-reduced-motion: reduce) {
-        #hq-intro {
-          display: none !important;
-          animation: none !important;
-        }
-      }
     </style>
   </head>
   <body>
@@ -745,11 +738,10 @@
         var el = document.getElementById('hq-intro');
         if (!el) { window.__introDone = true; return; }
         var params = new URLSearchParams(location.search);
-        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
         var seen = false;
         try { seen = sessionStorage.getItem('intro-seen') === '1'; } catch (e) {}
 
-        if (seen || params.has('project') || reduced) {
+        if (seen || params.has('project')) {
           el.remove();
           window.__introDone = true;
           window.dispatchEvent(new Event('intro-done'));
