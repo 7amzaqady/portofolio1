@@ -20,16 +20,851 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="./og-image.png" />
+    <link rel="preload" as="image" href="projects/blooms/cover.webp" />
+    <link rel="preload" as="image" href="projects/qantra/poster-launch.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;900&family=DM+Sans:wght@400;700&family=Lexend+Mega:wght@800&display=swap"
       rel="stylesheet"
     />
+    <style id="hq-intro-style">
+      html.hq-intro-lock,
+      html.hq-intro-lock body {
+        overflow: hidden !important;
+        touch-action: none;
+      }
+
+      #hq-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        overflow: hidden;
+        background-color: #FAF6EE;
+        background-image: radial-gradient(rgba(20, 20, 20, 0.14) 1.4px, transparent 1.4px);
+        background-size: 26px 26px;
+        border-bottom: 6px solid #141414;
+        color: #141414;
+        font-family: 'Lexend Mega', 'Alexandria', sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: pointer;
+        transform: translate3d(0, 0, 0);
+        will-change: transform;
+        animation: hqFailsafe 0.01s linear 3.6s forwards;
+      }
+
+      #hq-intro.is-exiting {
+        animation: none;
+        pointer-events: none;
+        transition: transform 520ms cubic-bezier(.76, 0, .18, 1);
+        transform: translate3d(0, -105%, 0);
+      }
+
+      @keyframes hqFailsafe {
+        to {
+          transform: translate3d(0, -105%, 0);
+          visibility: hidden;
+          pointer-events: none;
+        }
+      }
+
+      /* Layer 2: Work Cards */
+      .hq-cards {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+      }
+
+      .hq-card-pos {
+        grid-area: 1 / 1;
+        width: min(34vw, 300px);
+        aspect-ratio: 4 / 5;
+        transform: translate3d(0, -140vh, 0);
+        will-change: transform;
+      }
+
+      .hq-card-pos[data-card="1"] { z-index: 1; }
+      .hq-card-pos[data-card="2"] { z-index: 2; }
+      .hq-card-pos[data-card="3"] { z-index: 3; }
+
+      .hq-card-pos[data-card="1"].is-stamped {
+        transform: translate3d(0, 0, 0) rotate(-3deg);
+      }
+
+      .hq-card-pos[data-card="1"].is-resting {
+        transform: translate3d(-22vw, -2vh, 0) rotate(-7deg);
+        transition: transform 300ms cubic-bezier(.22, 1, .36, 1);
+      }
+
+      .hq-card-pos[data-card="2"].is-stamped {
+        transform: translate3d(22vw, 2vh, 0) rotate(5deg);
+      }
+
+      .hq-card-pos[data-card="3"].is-stamped {
+        transform: translate3d(0, 0, 0) rotate(-2deg) scale(1.08);
+      }
+
+      .hq-card-pos.is-flying[data-card="1"] {
+        transition: transform 280ms cubic-bezier(.7, 0, .84, 0);
+        transform: translate3d(-26vw, -135vh, 0) rotate(-18deg);
+      }
+
+      .hq-card-pos.is-flying[data-card="2"] {
+        transition: transform 280ms cubic-bezier(.7, 0, .84, 0);
+        transform: translate3d(26vw, -135vh, 0) rotate(16deg);
+      }
+
+      .hq-card-pos.is-flying[data-card="3"] {
+        transition: transform 280ms cubic-bezier(.7, 0, .84, 0);
+        transform: translate3d(2vw, -138vh, 0) rotate(-12deg) scale(1.08);
+      }
+
+      .hq-card-stamp {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        will-change: transform;
+      }
+
+      .hq-card-pos.is-stamped .hq-card-stamp {
+        animation: hqStamp 200ms cubic-bezier(.2, 1.4, .4, 1) both;
+      }
+
+      .hq-card-wobble {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        will-change: transform;
+      }
+
+      .hq-card-pos.is-stamped:not(.is-flying) .hq-card-wobble {
+        animation: hqWobble 166ms steps(2) 200ms infinite;
+      }
+
+      .hq-card-shadow {
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        background: #141414;
+        transform: translate3d(8px, 10px, 0);
+        will-change: transform;
+      }
+
+      .hq-card-pos.is-stamped .hq-card-shadow {
+        animation: hqShadowImpact 200ms cubic-bezier(.2, 1.4, .4, 1) both;
+      }
+
+      .hq-card-face {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        border: 4px solid #141414;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #FFFDF8;
+      }
+
+      .hq-card-face img {
+        position: relative;
+        z-index: 2;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Built-in editorial artwork underneath img in case remote webp is unreachable */
+      .hq-card-fb {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 18px;
+        font-family: 'Lexend Mega', sans-serif;
+        font-weight: 800;
+      }
+
+      .hq-card-fb-blooms {
+        background: #103A2C;
+        color: #F8F5EE;
+      }
+
+      .hq-card-fb-blooms .hq-fb-mark {
+        width: 58%;
+        aspect-ratio: 1;
+        align-self: center;
+        border-radius: 50% 50% 50% 8%;
+        border: 4px solid #F8F5EE;
+        background: #B77F7F;
+      }
+
+      .hq-card-fb-qantra {
+        background: #0E2A47;
+        color: #F8F5EE;
+      }
+
+      .hq-card-fb-qantra .hq-fb-mark {
+        width: 66%;
+        height: 54%;
+        align-self: center;
+        border-radius: 999px 999px 0 0;
+        border: 4px solid #D7C9B2;
+        border-bottom: 0;
+        background: #A5523A;
+      }
+
+      .hq-fb-tag {
+        font-size: clamp(11px, 1.3vw, 15px);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .hq-card-bands {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+      }
+
+      .hq-card-bands > span {
+        flex: 1;
+        display: block;
+      }
+
+      @keyframes hqStamp {
+        from {
+          transform: translate3d(0, -120%, 0) scale(1.35) rotate(10deg);
+        }
+        to {
+          transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+        }
+      }
+
+      @keyframes hqShadowImpact {
+        from {
+          transform: translate3d(14px, 16px, 0);
+        }
+        to {
+          transform: translate3d(8px, 10px, 0);
+        }
+      }
+
+      @keyframes hqWobble {
+        0% {
+          transform: rotate(-1.2deg);
+        }
+        100% {
+          transform: rotate(1.2deg);
+        }
+      }
+
+      /* Layer 3: Two Crossing Tape Bands (always LTR) */
+      .hq-bands {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .hq-band {
+        grid-area: 1 / 1;
+        width: 140vw;
+        height: clamp(44px, 7vw, 72px);
+        border-top: 4px solid #141414;
+        border-bottom: 4px solid #141414;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        font-family: 'Lexend Mega', 'Alexandria', sans-serif;
+        font-weight: 800;
+        font-size: clamp(18px, 2.6vw, 30px);
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      #hq-intro[data-lang="ar"] .hq-band {
+        font-family: 'Alexandria', 'Lexend Mega', sans-serif;
+        font-weight: 900;
+      }
+
+      .hq-band-a {
+        background: #FFE066;
+        color: #141414;
+        transform: rotate(-7deg);
+      }
+
+      .hq-band-b {
+        background: #141414;
+        color: #FAF6EE;
+        transform: rotate(6deg);
+      }
+
+      .hq-band-track {
+        display: flex;
+        width: max-content;
+        will-change: transform;
+      }
+
+      .hq-band-a .hq-band-track {
+        animation: hqMarquee 6s linear infinite;
+      }
+
+      .hq-band-b .hq-band-track {
+        animation: hqMarquee 5s linear infinite reverse;
+      }
+
+      .hq-band-half {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .hq-band-item {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(14px, 2vw, 24px);
+        padding-inline-end: clamp(14px, 2vw, 24px);
+      }
+
+      .hq-band-item > span:first-child {
+        unicode-bidi: isolate;
+      }
+
+      /* 8-point star drawn purely with CSS clip-path (no text glyph) */
+      .hq-star8 {
+        display: inline-block;
+        width: clamp(14px, 2vw, 22px);
+        height: clamp(14px, 2vw, 22px);
+        flex-shrink: 0;
+        background: currentColor;
+        clip-path: polygon(
+          50% 0%, 58.4% 29.7%, 85.4% 14.6%, 70.3% 41.6%,
+          100% 50%, 70.3% 58.4%, 85.4% 85.4%, 58.4% 70.3%,
+          50% 100%, 41.6% 70.3%, 14.6% 85.4%, 29.7% 58.4%,
+          0% 50%, 29.7% 41.6%, 14.6% 14.6%, 41.6% 29.7%
+        );
+      }
+
+      @keyframes hqMarquee {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(-50%, 0, 0); }
+      }
+
+      /* Layer 4: Center Sentence Stickers */
+      .hq-sentence {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        padding: 16px;
+      }
+
+      .hq-pair {
+        grid-area: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(10px, 1.8vh, 18px);
+        will-change: transform;
+      }
+
+      .hq-pair.is-leaving {
+        transition: transform 200ms cubic-bezier(.7, 0, .84, 0);
+        transform: translate3d(0, -135vh, 0);
+      }
+
+      .hq-sticker-slot {
+        position: relative;
+        max-width: 94vw;
+        transform: translate3d(0, -140vh, 0);
+        will-change: transform;
+      }
+
+      .hq-sticker-slot.is-final {
+        grid-area: 1 / 1;
+      }
+
+      .hq-sticker-slot.s1.is-in {
+        transform: translate3d(0, 0, 0) rotate(-2.4deg);
+      }
+
+      .hq-sticker-slot.s2.is-in {
+        transform: translate3d(0, 0, 0) rotate(2.1deg);
+      }
+
+      .hq-sticker-slot.s3.is-in {
+        transform: translate3d(0, 0, 0) rotate(-1.8deg) scale(1.08);
+      }
+
+      .hq-sticker-stamp {
+        position: relative;
+        will-change: transform;
+      }
+
+      .hq-sticker-slot.is-in .hq-sticker-stamp {
+        animation: hqStamp 200ms cubic-bezier(.2, 1.4, .4, 1) both;
+      }
+
+      .hq-sticker-shadow {
+        position: absolute;
+        inset: 0;
+        background: #141414;
+        transform: translate3d(8px, 10px, 0);
+        will-change: transform;
+      }
+
+      .hq-sticker-slot.is-in .hq-sticker-shadow {
+        animation: hqShadowImpact 200ms cubic-bezier(.2, 1.4, .4, 1) both;
+      }
+
+      .hq-sticker-box {
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+        padding: clamp(8px, 1.4vw, 16px) clamp(16px, 3vw, 34px);
+        border: 4px solid #141414;
+        font-family: 'Lexend Mega', 'Alexandria', sans-serif;
+        font-weight: 800;
+        font-size: clamp(34px, 8vw, 104px);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+      }
+
+      #hq-intro[data-lang="ar"] .hq-sticker-box {
+        font-family: 'Alexandria', 'Lexend Mega', sans-serif;
+        font-weight: 900;
+        letter-spacing: 0;
+        line-height: 1.2;
+      }
+
+      .hq-sticker-slot.s1 .hq-sticker-box {
+        background: #FF9EB5;
+        color: #141414;
+      }
+
+      .hq-sticker-slot.s2 .hq-sticker-box {
+        background: #6FA8FF;
+        color: #141414;
+      }
+
+      .hq-sticker-slot.s3 .hq-sticker-box {
+        background: #141414;
+        color: #FAF6EE;
+      }
+
+      .hq-final-text {
+        display: inline-block;
+        border-bottom: clamp(5px, 0.9vw, 10px) solid #7EE0C3;
+        padding-bottom: 0.04em;
+      }
+
+      /* Layer 5: 9-Cell PORTFOLIO Progress Bar (always LTR) */
+      .hq-progress-wrap {
+        position: absolute;
+        left: 50%;
+        bottom: clamp(22px, 4vh, 38px);
+        transform: translate3d(-50%, 0, 0);
+        z-index: 5;
+        width: min(86vw, 640px);
+        height: 40px;
+        border: 4px solid #141414;
+        background: #FFFDF8;
+        box-shadow: 5px 6px 0 #141414;
+        display: flex;
+        align-items: stretch;
+        pointer-events: none;
+      }
+
+      .hq-cells {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        min-width: 0;
+        background: #141414;
+      }
+
+      .hq-cell {
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: #FFFDF8;
+        border-right: 2px solid #141414;
+        overflow: hidden;
+        font-family: 'Lexend Mega', sans-serif;
+        font-weight: 800;
+        font-size: clamp(11px, 1.6vw, 15px);
+        color: #14141433;
+        will-change: transform;
+      }
+
+      .hq-cell:last-child {
+        border-right: 0;
+      }
+
+      .hq-cell-fill {
+        position: absolute;
+        inset: 0;
+        background: var(--kc);
+        transform: translate3d(0, 102%, 0);
+        transition: transform 60ms ease-out;
+        will-change: transform;
+      }
+
+      .hq-cell-letter {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hq-cell.is-filled {
+        color: #141414;
+      }
+
+      .hq-cell.is-filled .hq-cell-fill {
+        transform: translate3d(0, 0, 0);
+      }
+
+      .hq-cell.is-pressed {
+        animation: hqCellPress 120ms ease-out;
+      }
+
+      @keyframes hqCellPress {
+        0% { transform: translate3d(0, 0, 0); }
+        45% { transform: translate3d(0, 3px, 0); }
+        100% { transform: translate3d(0, 0, 0); }
+      }
+
+      .hq-pct {
+        min-width: 52px;
+        padding: 0 8px;
+        display: grid;
+        place-items: center;
+        border-left: 2px solid #141414;
+        background: #FAF6EE;
+        font-family: 'Lexend Mega', sans-serif;
+        font-weight: 800;
+        font-size: 11px;
+        color: #141414;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Layer 6: Skip Sticker */
+      .hq-skip {
+        position: absolute;
+        right: clamp(14px, 2.8vw, 28px);
+        bottom: clamp(18px, 3.6vh, 34px);
+        z-index: 6;
+        padding: 8px 16px;
+        border: 3px solid #141414;
+        background: #FFFDF8;
+        color: #141414;
+        box-shadow: 4px 5px 0 #141414;
+        font-family: 'Lexend Mega', 'Alexandria', sans-serif;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transform: translate3d(0, 220%, 0);
+        will-change: transform;
+      }
+
+      #hq-intro[data-lang="ar"] .hq-skip {
+        font-family: 'Alexandria', sans-serif;
+        font-weight: 900;
+        font-size: 14px;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .hq-skip.is-shown {
+        transition: transform 220ms cubic-bezier(.2, 1.4, .4, 1);
+        transform: translate3d(0, 0, 0);
+      }
+
+      .hq-skip:active {
+        transform: translate3d(2px, 3px, 0);
+      }
+
+      @media (max-width: 760px) {
+        .hq-card-pos[data-card="1"].is-resting {
+          transform: translate3d(-14vw, -2vh, 0) rotate(-7deg);
+        }
+
+        .hq-card-pos[data-card="2"].is-stamped {
+          transform: translate3d(14vw, 2vh, 0) rotate(5deg);
+        }
+
+        .hq-sticker-box {
+          padding: 8px 14px;
+          font-size: clamp(28px, 8vw, 56px);
+        }
+
+        .hq-progress-wrap {
+          bottom: 72px;
+        }
+
+        .hq-skip {
+          bottom: 18px;
+          right: 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #hq-intro {
+          display: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="hq-intro" role="presentation" aria-label="Portfolio intro">
+      <div class="hq-cards" aria-hidden="true">
+        <div class="hq-card-pos" data-card="1">
+          <div class="hq-card-stamp">
+            <div class="hq-card-wobble">
+              <div class="hq-card-shadow"></div>
+              <div class="hq-card-face">
+                <div class="hq-card-fb hq-card-fb-blooms">
+                  <span class="hq-fb-tag">BLOOMS</span>
+                  <span class="hq-fb-mark"></span>
+                  <span class="hq-fb-tag">IDENTITY</span>
+                </div>
+                <img
+                  id="hq-img-1"
+                  src="projects/blooms/cover.webp"
+                  alt=""
+                  onerror="this.style.display='none'"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hq-card-pos" data-card="2">
+          <div class="hq-card-stamp">
+            <div class="hq-card-wobble">
+              <div class="hq-card-shadow"></div>
+              <div class="hq-card-face">
+                <div class="hq-card-fb hq-card-fb-qantra">
+                  <span class="hq-fb-tag">QANTRA</span>
+                  <span class="hq-fb-mark"></span>
+                  <span class="hq-fb-tag">POSTER</span>
+                </div>
+                <img
+                  id="hq-img-2"
+                  src="projects/qantra/poster-launch.webp"
+                  alt=""
+                  onerror="this.style.display='none'"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hq-card-pos" data-card="3">
+          <div class="hq-card-stamp">
+            <div class="hq-card-wobble">
+              <div class="hq-card-shadow"></div>
+              <div class="hq-card-face">
+                <div class="hq-card-bands">
+                  <span style="background:#1B2821"></span>
+                  <span style="background:#C5A477"></span>
+                  <span style="background:#E8DED1"></span>
+                  <span style="background:#70594D"></span>
+                  <span style="background:#A69A87"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hq-bands" dir="ltr" aria-hidden="true">
+        <div class="hq-band hq-band-a"><div class="hq-band-track" data-band="a"></div></div>
+        <div class="hq-band hq-band-b"><div class="hq-band-track" data-band="b"></div></div>
+      </div>
+
+      <div class="hq-sentence" id="hq-sentence">
+        <div class="hq-pair" id="hq-pair">
+          <div class="hq-sticker-slot s1" id="hq-s1">
+            <div class="hq-sticker-stamp">
+              <div class="hq-sticker-shadow"></div>
+              <div class="hq-sticker-box" id="hq-s1-text">I DESIGN IT.</div>
+            </div>
+          </div>
+          <div class="hq-sticker-slot s2" id="hq-s2">
+            <div class="hq-sticker-stamp">
+              <div class="hq-sticker-shadow"></div>
+              <div class="hq-sticker-box" id="hq-s2-text">I BUILD IT.</div>
+            </div>
+          </div>
+        </div>
+        <div class="hq-sticker-slot s3 is-final" id="hq-s3">
+          <div class="hq-sticker-stamp">
+            <div class="hq-sticker-shadow"></div>
+            <div class="hq-sticker-box"><span class="hq-final-text" id="hq-s3-text">LET'S WORK.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hq-progress-wrap" dir="ltr" aria-label="Loading progress">
+        <div class="hq-cells" id="hq-cells">
+          <div class="hq-cell" style="--kc:#FFB38A"><span class="hq-cell-fill"></span><span class="hq-cell-letter">P</span></div>
+          <div class="hq-cell" style="--kc:#FF9EB5"><span class="hq-cell-fill"></span><span class="hq-cell-letter">O</span></div>
+          <div class="hq-cell" style="--kc:#FFE066"><span class="hq-cell-fill"></span><span class="hq-cell-letter">R</span></div>
+          <div class="hq-cell" style="--kc:#9BE38C"><span class="hq-cell-fill"></span><span class="hq-cell-letter">T</span></div>
+          <div class="hq-cell" style="--kc:#B5A1FF"><span class="hq-cell-fill"></span><span class="hq-cell-letter">F</span></div>
+          <div class="hq-cell" style="--kc:#6FA8FF"><span class="hq-cell-fill"></span><span class="hq-cell-letter">O</span></div>
+          <div class="hq-cell" style="--kc:#B5E2FA"><span class="hq-cell-fill"></span><span class="hq-cell-letter">L</span></div>
+          <div class="hq-cell" style="--kc:#FF8A75"><span class="hq-cell-fill"></span><span class="hq-cell-letter">I</span></div>
+          <div class="hq-cell" style="--kc:#7EE0C3"><span class="hq-cell-fill"></span><span class="hq-cell-letter">O</span></div>
+        </div>
+        <span class="hq-pct" id="hq-pct">0%</span>
+      </div>
+
+      <button type="button" class="hq-skip" id="hq-skip">Skip</button>
+    </div>
+
+    <script>
+      (function () {
+        var S = 1;
+        var el = document.getElementById('hq-intro');
+        if (!el) { window.__introDone = true; return; }
+        var params = new URLSearchParams(location.search);
+        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+        try { seen = sessionStorage.getItem('intro-seen') === '1'; } catch (e) {}
+
+        if (seen || params.has('project') || reduced) {
+          el.remove();
+          window.__introDone = true;
+          window.dispatchEvent(new Event('intro-done'));
+          return;
+        }
+
+        window.__introDone = false;
+        document.documentElement.classList.add('hq-intro-lock');
+
+        var ql = (params.get('lang') || '').toLowerCase();
+        var bl = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+        var lang = ql === 'ar' || ql === 'en' ? ql : (bl.indexOf('ar') === 0 ? 'ar' : 'en');
+        el.setAttribute('data-lang', lang);
+
+        var copy = lang === 'ar'
+          ? { s1: 'أصمّمها.', s2: 'أبنيها.', s3: 'يلا نشتغل.', skip: 'تخطي',
+              items: ['هوية بصرية', 'إخراج فني', 'واجهات ويب', 'متاح للعمل'] }
+          : { s1: 'I DESIGN IT.', s2: 'I BUILD IT.', s3: "LET'S WORK.", skip: 'Skip',
+              items: ['IDENTITY', 'ART DIRECTION', 'FRONT-END', 'OPEN TO WORK'] };
+
+        document.getElementById('hq-sentence').setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        document.getElementById('hq-s1-text').textContent = copy.s1;
+        document.getElementById('hq-s2-text').textContent = copy.s2;
+        document.getElementById('hq-s3-text').textContent = copy.s3;
+        document.getElementById('hq-skip').textContent = copy.skip;
+
+        var chunk = copy.items.map(function (t) {
+          return '<span class="hq-band-item"><span>' + t + '</span><span class="hq-star8"></span></span>';
+        }).join('');
+        var half = '<div class="hq-band-half">' + chunk + chunk + chunk + '</div>';
+        el.querySelectorAll('.hq-band-track').forEach(function (tr) { tr.innerHTML = half + half; });
+
+        var cards = el.querySelectorAll('.hq-card-pos');
+        var cells = el.querySelectorAll('.hq-cell');
+        var pctEl = document.getElementById('hq-pct');
+        var filled = 0, loaded = 0, fontsOk = 0, exiting = false, finaleOn = false;
+        var timers = [], rafId = 0, t0 = performance.now();
+
+        function preloadImg(src) {
+          var im = new Image();
+          var done = function () { im.onload = im.onerror = null; loaded++; };
+          im.onload = im.onerror = done;
+          im.src = src;
+        }
+        preloadImg('projects/blooms/cover.webp');
+        preloadImg('projects/qantra/poster-launch.webp');
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { fontsOk = 1; }, function () { fontsOk = 1; });
+        } else { fontsOk = 1; }
+
+        function at(ms, fn) { timers.push(setTimeout(fn, ms * S)); }
+        at(100, function () {
+          cards[0].classList.add('is-stamped');
+          document.getElementById('hq-s1').classList.add('is-in');
+        });
+        at(300, function () { document.getElementById('hq-skip').classList.add('is-shown'); });
+        at(500, function () {
+          cards[0].classList.add('is-resting');
+          cards[1].classList.add('is-stamped');
+        });
+        at(900, function () {
+          cards[2].classList.add('is-stamped');
+          document.getElementById('hq-s2').classList.add('is-in');
+        });
+
+        function triggerExit(e) {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          if (exiting) return;
+          exiting = true;
+          cancelAnimationFrame(rafId);
+          timers.forEach(clearTimeout);
+          window.removeEventListener('keydown', onKey, true);
+          try { sessionStorage.setItem('intro-seen', '1'); } catch (err) {}
+          document.documentElement.classList.remove('hq-intro-lock');
+          window.__introDone = true;
+          window.dispatchEvent(new Event('intro-done'));
+          el.classList.add('is-exiting');
+          setTimeout(function () { el.remove(); }, 560);
+        }
+
+        function onKey(e) {
+          if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
+            triggerExit(e);
+          }
+        }
+        el.addEventListener('click', triggerExit);
+        window.addEventListener('keydown', onKey, true);
+
+        function tick(now) {
+          if (exiting) return;
+          var elapsed = now - t0;
+          var timeP = Math.min(1, elapsed / (1500 * S));
+          var realP = (loaded + fontsOk) / 3;
+          var p = elapsed >= 3000 * S ? 1 : Math.min(timeP, realP);
+          pctEl.textContent = Math.round(p * 100) + '%';
+          while (filled < 9 && p >= (filled + 1) / 9) {
+            var c = cells[filled++];
+            c.classList.add('is-filled', 'is-pressed');
+          }
+          if (p >= 1 && !finaleOn) {
+            finaleOn = true;
+            var capped = elapsed >= 3000 * S;
+            document.getElementById('hq-pair').classList.add('is-leaving');
+            cards.forEach(function (card) { card.classList.add('is-flying'); });
+            at(capped ? 140 : 180, function () { document.getElementById('hq-s3').classList.add('is-in'); });
+            at(capped ? 500 : 720, function () { triggerExit(); });
+            return;
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+        rafId = requestAnimationFrame(tick);
+      })();
+    </script>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { COPY, type Lang, type WindowId } from '../content';
 import type { KeyThemeOverride } from '../utils/chromaSnap';
 import {
@@ -25,6 +25,24 @@ export function PortfolioWord({
   onActivateKey,
 }: PortfolioWordProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const [introDone, setIntroDone] = useState<boolean>(
+    () => (window as Window & { __introDone?: boolean }).__introDone !== false,
+  );
+
+  useEffect(() => {
+    if (introDone) return;
+    if ((window as Window & { __introDone?: boolean }).__introDone !== false) {
+      setIntroDone(true);
+      return;
+    }
+    const handleIntroDone = () => setIntroDone(true);
+    window.addEventListener('intro-done', handleIntroDone, { once: true });
+    const safetyTimer = window.setTimeout(handleIntroDone, 3700);
+    return () => {
+      window.removeEventListener('intro-done', handleIntroDone);
+      window.clearTimeout(safetyTimer);
+    };
+  }, [introDone]);
 
   const showPCallout = idleAttract && !isHovered;
   const topRow = PORTFOLIO_KEYS.slice(0, 4); // P O R T
@@ -149,7 +167,7 @@ export function PortfolioWord({
       <div className="kb-chassis" data-testid="keyboard-chassis">
         <div className="kb-top-bezel">
           <div className="kb-plate">
-            <div className="word">
+            <div className={`word${introDone ? ' is-keys-ready' : ''}`}>
               <div className="word-row word-row-top" data-testid="word-row-top">
                 <div className="kb-status-bay" aria-hidden="true">
                   <div className="kb-leds">
