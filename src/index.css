@@ -1794,12 +1794,12 @@ html[lang='ar'] .open-cursor-disc {
 
   .bg-shape-zig {
     left: 14px;
-    top: 58%;
+    top: 47%;
   }
 
   .bg-shape-diamond {
     right: 14px;
-    top: 58%;
+    top: 47%;
   }
 
   .bg-shape-ring,
@@ -1808,7 +1808,7 @@ html[lang='ar'] .open-cursor-disc {
   }
 
   .page-shell {
-    padding: 10px 10px 16px;
+    padding: 10px 8px 16px;
     gap: 8px;
   }
 
@@ -1870,36 +1870,41 @@ html[lang='ar'] .open-cursor-disc {
   }
 
   .word-dock {
-    padding-top: 30px;
-    padding-bottom: 6px;
+    padding-top: 28px;
+    padding-bottom: 8px;
   }
 
   .kb-chassis {
-    --k: min(calc((100vw - 56px) / 5), 13.4svh, 64px);
+    --k: min(calc((100vw - 68px) / 5), 74px);
+    --kh: clamp(86px, 14.2svh, 118px);
     --g: 4px;
     border-width: 3px;
-    border-radius: 14px;
-    box-shadow: 6px 7px 0 var(--ink);
+    border-radius: 16px;
+    box-shadow: 7px 9px 0 var(--ink);
   }
 
   .kb-top-bezel {
-    padding: 8px 9px 9px;
+    padding: 11px 9px 13px;
   }
 
   .kb-front-lip {
-    height: 9px;
-    border-top-width: 2.5px;
-    border-radius: 0 0 11px 11px;
+    height: 14px;
+    border-top-width: 3px;
+    border-radius: 0 0 13px 13px;
   }
 
   .kb-plate {
     border-width: 2.5px;
-    border-radius: 8px;
-    padding: 4px;
+    border-radius: 10px;
+    padding: 6px 5px;
+  }
+
+  .word {
+    gap: 6px;
   }
 
   .kb-status-bay {
-    padding: 6px 5px;
+    padding: 8px 5px;
   }
 
   .kb-leds {
@@ -1907,22 +1912,22 @@ html[lang='ar'] .open-cursor-disc {
   }
 
   .kb-led {
-    width: 5px;
-    height: 5px;
+    width: 5.5px;
+    height: 5.5px;
   }
 
   .kb-model-code {
-    font-size: 7px;
+    font-size: 7.5px;
   }
 
   .p-callout {
-    bottom: calc(100% + 2px);
+    bottom: calc(100% + 4px);
     right: calc(100% - 34px);
   }
 
   .p-callout-box {
-    padding: 3px 7px;
-    font-size: 10px;
+    padding: 3px 8px;
+    font-size: 10.5px;
     border-width: 2px;
     border-radius: 6px;
     box-shadow: 2px 2.5px 0 var(--ink);
@@ -1935,36 +1940,40 @@ html[lang='ar'] .open-cursor-disc {
   }
 
   .key-well {
-    border-radius: 7px;
-    padding-bottom: 3px;
+    height: var(--kh);
+    border-radius: 8px;
+    padding-bottom: 4px;
   }
 
   .key {
     border-width: 2px;
-    border-radius: 6px;
-    box-shadow: 0 3px 0 #0A0A0C;
+    border-radius: 7px;
+    box-shadow: 0 4px 0 #0A0A0C;
   }
 
   .cap {
-    top: 5.5%;
+    top: 5%;
     left: 9%;
     right: 9%;
-    bottom: 21%;
-    padding: 6% 6%;
-    border-radius: 4px;
+    bottom: 18%;
+    padding: 10% 8% 8%;
+    border-radius: 5px;
   }
 
   .cap-letter {
-    font-size: calc(var(--k) * 0.33);
+    font-size: calc(var(--k) * 0.42);
   }
 
   .cap-touch-label {
     display: block;
     align-self: stretch;
     text-align: center;
-    font-size: 6.4px;
+    font-size: 7.4px;
     letter-spacing: -0.02em;
-    line-height: 1.05;
+    line-height: 1.1;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
   }
 
   .cap-homing {
