@@ -20,6 +20,7 @@ body,
   margin: 0;
   padding: 0;
   width: 100%;
+  height: 100vh;
   height: 100svh;
   overflow: hidden;
   background-color: var(--bg);
@@ -55,6 +56,7 @@ a:focus-visible {
   --mx: 0;
   --my: 0;
   width: 100%;
+  height: 100vh;
   height: 100svh;
   overflow: hidden;
   display: flex;
@@ -1772,7 +1774,7 @@ html[lang='ar'] .open-cursor-disc {
    MOBILE (<= 760px) — STAGGERED TWO-ROW PORT / FOLIO
    ============================================================ */
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (orientation: portrait) {
   .bg-shape {
     opacity: 0.78;
   }
@@ -1876,7 +1878,6 @@ html[lang='ar'] .open-cursor-disc {
 
   .kb-chassis {
     --k: min(calc((100vw - 68px) / 5), 74px);
-    --kh: clamp(86px, 14.2svh, 118px);
     --g: 4px;
     border-width: 3px;
     border-radius: 16px;
@@ -1888,7 +1889,7 @@ html[lang='ar'] .open-cursor-disc {
   }
 
   .kb-front-lip {
-    height: 14px;
+    height: 15px;
     border-top-width: 3px;
     border-radius: 0 0 13px 13px;
   }
@@ -1940,7 +1941,8 @@ html[lang='ar'] .open-cursor-disc {
   }
 
   .key-well {
-    height: var(--kh);
+    height: clamp(98px, 16vh, 132px);
+    height: clamp(98px, 16dvh, 132px);
     border-radius: 8px;
     padding-bottom: 4px;
   }
@@ -2036,6 +2038,7 @@ html[lang='ar'] .open-cursor-disc {
 .reel-viewport {
   position: relative;
   width: 100%;
+  height: 100vh;
   height: 100svh;
   overflow: hidden;
   background-color: var(--bg);
