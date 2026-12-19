@@ -302,6 +302,27 @@ html[lang='ar'] .name-sticker {
 }
 
 /* WhatsApp button shaped like a physical key */
+@keyframes waAttentionShake {
+  0%, 82%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  85% {
+    transform: translate3d(-2px, -1px, 0) rotate(-4deg) scale(1.04);
+  }
+  88% {
+    transform: translate3d(2px, -1px, 0) rotate(4deg) scale(1.04);
+  }
+  91% {
+    transform: translate3d(-2px, 0, 0) rotate(-3deg) scale(1.03);
+  }
+  94% {
+    transform: translate3d(2px, 0, 0) rotate(3deg) scale(1.02);
+  }
+  97% {
+    transform: translate3d(-1px, 0, 0) rotate(-1.5deg) scale(1.01);
+  }
+}
+
 .wa-key {
   --wa: #9BE38C;
   position: relative;
@@ -314,6 +335,15 @@ html[lang='ar'] .name-sticker {
   background: color-mix(in srgb, var(--wa) 62%, var(--ink));
   text-decoration: none;
   flex-shrink: 0;
+  transform-origin: center center;
+  animation: waAttentionShake 4.2s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
+.wa-key:hover,
+.wa-key:focus-visible,
+.wa-key:active {
+  animation-play-state: paused;
 }
 
 .wa-key-cap {
