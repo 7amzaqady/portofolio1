@@ -522,16 +522,16 @@ function PortfolioApp() {
           <BackgroundEffects customPalette={customPalette} />
 
           <header className="top-strip">
-            <button
-              type="button"
-              className="name-sticker"
-              onClick={() => navigateToPage('profile')}
-              aria-label={COPY.name[lang]}
-            >
-              {COPY.name[lang]}
-            </button>
+            <div className="top-brand-stack">
+              <button
+                type="button"
+                className="name-sticker"
+                onClick={() => navigateToPage('profile')}
+                aria-label={COPY.name[lang]}
+              >
+                {COPY.name[lang]}
+              </button>
 
-            <div className="top-actions">
               {customPalette && (
                 <button
                   type="button"
@@ -542,6 +542,9 @@ function PortfolioApp() {
                   {COPY.chromaTool.resetColors[lang]}
                 </button>
               )}
+            </div>
+
+            <div className="top-actions">
 
               <button
                 type="button"
