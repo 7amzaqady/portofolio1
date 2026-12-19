@@ -38,8 +38,11 @@ import {
   sampleImageFile,
   saveStoredPalette,
 } from './utils/chromaSnap';
+import {
+  NeoBrutalScribbleTransition,
+  type NeoBrutalScribbleTransitionHandle,
+} from './components/NeoBrutalScribbleTransition';
 import { playKeyClick } from './utils/keySound';
-import { lightTrails } from './utils/lightTrails';
 import { createLatestTransitionQueue } from './utils/reelNavigation';
 
 interface ReelNavRequest {
@@ -127,6 +130,7 @@ function PortfolioApp() {
 
   const shellRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const scribbleRef = useRef<NeoBrutalScribbleTransitionHandle | null>(null);
   const pointerRafRef = useRef<number | null>(null);
   const mountedRef = useRef(true);
   const transitionQueueRef = useRef(createLatestTransitionQueue<ReelNavRequest>());
@@ -215,42 +219,33 @@ function PortfolioApp() {
         let req: ReelNavRequest | null = firstReq;
         while (req && mountedRef.current) {
           if (req.target !== activePageRef.current) {
-            const stage = stageRef.current;
+            const target = req.target;
+            const pushHistory = req.pushHistory;
+            const activeLang = langRef.current;
+            const stampLabel = target
+              ? KEY_BY_WINDOW[target].label[activeLang]
+              : activeLang === 'ar'
+                ? 'الرئيسية'
+                : 'HOME';
 
-            if (!stage || typeof stage.animate !== 'function') {
-              syncHistory(req.target, req.pushHistory);
+            const performSwap = () => {
+              syncHistory(target, pushHistory);
               flushSync(() => {
-                setActivePage(req!.target);
+                setActivePage(target);
               });
+              // Reset both window scroll and the active section/project scroll container
+              window.scrollTo(0, 0);
+              stageRef.current?.querySelector('.section-page-overlay')?.scrollTo({ top: 0 });
+            };
+
+            const scribble = scribbleRef.current;
+            if (!scribble) {
+              performSwap();
             } else {
-              // a) lightTrails(keyColor)
-              lightTrails(req.color);
-
-              // b) stage.animate translateY(0 -> -110%), 230ms, cubic-bezier(.7,0,.84,0), forwards
-              const outAnim = stage.animate(
-                [{ transform: 'translateY(0)' }, { transform: 'translateY(-110%)' }],
-                { duration: 230, easing: 'cubic-bezier(.7,0,.84,0)', fill: 'forwards' },
-              );
-              await outAnim.finished.catch(() => undefined);
-
-              if (!mountedRef.current) {
-                outAnim.cancel();
-                break;
-              }
-
-              // c) swap the section with flushSync, then cancel animation (b)
-              syncHistory(req.target, req.pushHistory);
-              flushSync(() => {
-                setActivePage(req!.target);
+              await scribble.runTransition({
+                label: stampLabel,
+                onSwap: performSwap,
               });
-              outAnim.cancel();
-
-              // d) stage.animate translateY(110% -> 0), 420ms, cubic-bezier(.16,1,.3,1)
-              const inAnim = stage.animate(
-                [{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }],
-                { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' },
-              );
-              await inAnim.finished.catch(() => undefined);
             }
           }
           req = transitionQueueRef.current.finishCurrent();
@@ -656,6 +651,7 @@ function PortfolioApp() {
       >
         {renderStageContent()}
       </div>
+      <NeoBrutalScribbleTransition ref={scribbleRef} />
     </div>
   );
 }
