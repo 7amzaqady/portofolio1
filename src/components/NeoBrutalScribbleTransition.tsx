@@ -102,6 +102,7 @@ export const NeoBrutalScribbleTransition = forwardRef<
   const [snapshot, setSnapshot] = useState<ActiveSnapshot | null>(null);
   const [phase, setPhase] = useState<TransitionPhase>('idle');
 
+  const overlayRef = useRef<HTMLDivElement | null>(null);
   const shadowPathRef = useRef<SVGPathElement | null>(null);
   const outlinePathRef = useRef<SVGPathElement | null>(null);
   const fillPathRef = useRef<SVGPathElement | null>(null);
@@ -188,11 +189,22 @@ export const NeoBrutalScribbleTransition = forwardRef<
       });
 
       const resetOverlay = () => {
-        clearAnimations();
         if (mountedRef.current && token === runTokenRef.current) {
-          setPhase('idle');
-          setSnapshot(null);
+          // 1. Immediately conceal overlay so zero frames can flash if any style reverts
+          const overlayEl = overlayRef.current;
+          if (overlayEl) {
+            overlayEl.style.visibility = 'hidden';
+            overlayEl.style.opacity = '0';
+            overlayEl.style.pointerEvents = 'none';
+          }
+          // 2. Unmount overlay synchronously BEFORE cancelling fill:'forwards' animations
+          flushSync(() => {
+            setPhase('idle');
+            setSnapshot(null);
+          });
         }
+        // 3. Release animations only after the overlay nodes are detached from the DOM
+        clearAnimations();
       };
 
       try {
@@ -221,6 +233,7 @@ export const NeoBrutalScribbleTransition = forwardRef<
 
           setPhase('out');
           if (fadeEl && typeof fadeEl.animate === 'function') {
+            fadeEl.style.opacity = '1';
             const fadeOut = fadeEl.animate([{ opacity: 1 }, { opacity: 0 }], {
               duration: 90,
               easing: 'linear',
@@ -228,6 +241,7 @@ export const NeoBrutalScribbleTransition = forwardRef<
             });
             activeAnimationsRef.current.push(fadeOut);
             await fadeOut.finished.catch(() => undefined);
+            fadeEl.style.opacity = '0';
           } else {
             await waitMs(90);
           }
@@ -414,6 +428,24 @@ export const NeoBrutalScribbleTransition = forwardRef<
         activeAnimationsRef.current = phase3Anims;
 
         await Promise.all(phase3Anims.map((a) => a.finished.catch(() => undefined)));
+
+        // Commit final hidden inline state before resetOverlay unmounts & releases animations
+        if (!isStale()) {
+          for (const p of paths) {
+            p.style.strokeDashoffset = `${endOffset}px`;
+          }
+          bubbleEls.forEach((el) => {
+            el.style.transform = 'translate(-50%, -50%) scale(0)';
+          });
+          sparkleEls.forEach((el) => {
+            const rot = Number(el.dataset.rotate || 0);
+            el.style.transform = `translate(-50%, -50%) rotate(${rot + 40}deg) scale(0)`;
+          });
+          if (stampEl) {
+            stampEl.style.transform = 'rotate(2deg) scale(0.75)';
+            stampEl.style.opacity = '0';
+          }
+        }
       } finally {
         resetOverlay();
       }
@@ -437,6 +469,7 @@ export const NeoBrutalScribbleTransition = forwardRef<
 
   return (
     <div
+      ref={overlayRef}
       className={`nb-transition-overlay${snapshot.reducedMotion ? ' is-reduced' : ''}`}
       data-testid="nb-transition-overlay"
       data-phase={phase}
