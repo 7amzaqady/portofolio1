@@ -12,6 +12,7 @@ import {
 } from '../content';
 import { KEY_BY_WINDOW } from '../utils/portfolioKeys';
 import { pickAccessibleInk } from '../utils/chromaSnap';
+import { CvViewerModal, downloadCvPdf } from './CvViewerModal';
 
 interface SectionPageProps {
   pageId: SectionPageId;
@@ -33,12 +34,14 @@ export function SectionPage({
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [cvOpen, setCvOpen] = useState(false);
 
   const keyMeta = KEY_BY_WINDOW[pageId];
 
   useEffect(() => {
     overlayRef.current?.scrollTo({ top: 0 });
     setCopiedEmail(false);
+    setCvOpen(false);
   }, [pageId]);
 
   const markFailed = (src: string) => {
@@ -146,16 +149,25 @@ export function SectionPage({
             <h1 className="sp-title">{COPY.resume.headline[lang]}</h1>
             <p className="sp-subtitle">{COPY.resume.description[lang]}</p>
             {CV_URL ? (
-              <div className="sp-hero-cta">
-                <a
-                  href={CV_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <div className="sp-hero-cta flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => setCvOpen(true)}
                   className="brutal-btn"
                   style={{ '--btn-bg': '#FFFFFF' } as CSSProperties}
+                  data-testid="open-cv-btn"
                 >
                   {COPY.resume.button[lang]}
-                </a>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void downloadCvPdf()}
+                  className="brutal-btn"
+                  style={{ '--btn-bg': '#FFE066' } as CSSProperties}
+                  data-testid="download-cv-btn"
+                >
+                  {lang === 'ar' ? 'تحميل PDF' : 'Download PDF'}
+                </button>
               </div>
             ) : null}
           </header>
@@ -555,6 +567,8 @@ export function SectionPage({
 
         {renderSectionContent()}
       </article>
+
+      <CvViewerModal open={cvOpen} lang={lang} onClose={() => setCvOpen(false)} />
     </div>
   );
 }
