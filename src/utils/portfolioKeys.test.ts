@@ -8,11 +8,8 @@ import {
   getNextProjectId,
   getPrevProjectId,
   isProjectWindow,
-  isSectionPage,
   nextProjectForO,
-  parseInitialPage,
   parseInitialProject,
-  parseInitialRoute,
   resolveInitialLanguage,
   resolvePhysicalKey,
 } from './portfolioKeys';
