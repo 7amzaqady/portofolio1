@@ -38,7 +38,7 @@ export const COPY = {
   },
   pressMe: {
     en: 'Press me',
-    ar: 'اضغط علي',
+    ar: 'اضغط عليّ',
   },
   whatsappKey: {
     en: 'WhatsApp',
@@ -157,6 +157,23 @@ export const COPY = {
         color: '#9BE38C',
       },
     ],
+    teaching: {
+      title: {
+        en: 'Teaching experience',
+        ar: 'خبرة التدريب',
+      },
+      items: [
+        {
+          en: 'Trainer & Co-Founder, Tmakin Foundation (2025 – present): computer skills, practical AI and robotics.',
+          ar: 'مدرّب وشريك مؤسس في مؤسسة تمكين (2025 – حتى الآن): مهارات الحاسوب، واستخدام الذكاء الاصطناعي، والروبوتيك.',
+        },
+        {
+          en: 'IT & Robotics Instructor, Badr Al-Din Al-Husayni School (2024 – 2025).',
+          ar: 'مدرّس معلوماتية وروبوتيك في مدرسة بدر الدين الحسيني (2024 – 2025).',
+        },
+      ],
+      color: '#B5E2FA',
+    },
   },
   resume: {
     headline: {

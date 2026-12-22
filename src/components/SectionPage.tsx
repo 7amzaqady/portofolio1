@@ -105,6 +105,21 @@ export function SectionPage({
             ))}
           </section>
 
+          <section
+            className="sp-card"
+            style={{ '--card-tint': COPY.profile.teaching.color } as CSSProperties}
+          >
+            <span className="sp-card-num" dir="ltr">
+              03
+            </span>
+            <h2 className="sp-card-title">{COPY.profile.teaching.title[lang]}</h2>
+            <ul className="sp-card-body list-disc space-y-1 ps-5">
+              {COPY.profile.teaching.items.map((item, idx) => (
+                <li key={idx}>{item[lang]}</li>
+              ))}
+            </ul>
+          </section>
+
           <footer className="sp-footer-actions">
             <button
               type="button"

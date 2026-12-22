@@ -1217,6 +1217,10 @@ html[lang='ar'] .home-drop-text {
   .pp-swatch {
     min-height: 74px;
   }
+
+  .pp-swatch:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ============================================================
@@ -1563,8 +1567,9 @@ html[lang='ar'] .home-drop-text {
   user-select: none;
 }
 
-/* Tactile homing bar on F key (like every real QWERTY keyboard) */
+/* Tactile homing bar on F key (hidden when sub-label occupies bottom face) */
 .cap-homing {
+  display: none;
   position: absolute;
   bottom: 10%;
   left: 50%;
@@ -1576,15 +1581,18 @@ html[lang='ar'] .home-drop-text {
   opacity: 0.42;
 }
 
-/* Dual-legend sub-label shown only on touch/mobile so keyboard stays tightly unified */
+/* Dual-legend sub-label shown on desktop and touch/mobile */
 .cap-touch-label {
-  display: none;
-  align-self: flex-end;
+  display: block;
+  align-self: stretch;
+  text-align: center;
+  margin-inline: -6%;
   font-family: var(--font-body);
-  font-size: 8.5px;
+  font-size: clamp(7.2px, calc(var(--k) * 0.088), 8.8px);
   font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.05;
-  max-width: 100%;
+  max-width: 112%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
