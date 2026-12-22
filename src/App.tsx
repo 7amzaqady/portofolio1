@@ -577,7 +577,14 @@ function PortfolioApp() {
                 className="wa-key"
                 aria-label={COPY.whatsappKey[lang]}
               >
-                <span className="wa-key-cap">{COPY.whatsappKey[lang]}</span>
+                <span className="wa-key-cap">
+                  <span className="wa-key-roll">
+                    <span className="wa-key-label">{COPY.whatsappKey[lang]}</span>
+                    <span className="wa-key-label" aria-hidden="true">
+                      {COPY.whatsappKey[lang]}
+                    </span>
+                  </span>
+                </span>
               </a>
             </div>
           </header>

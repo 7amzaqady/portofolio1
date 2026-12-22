@@ -16,7 +16,7 @@ export async function downloadCvPdf(): Promise<boolean> {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'Hamza_Ibrahim_Al-Qadi_CV.pdf';
+    link.download = 'Hamza_Ibrahim_Al-Qady_CV.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -70,7 +70,7 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
           className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#141414] bg-[#FFE066] px-4 py-3"
         >
           <span className="font-bold text-sm sm:text-base text-[#141414]">
-            {lang === 'ar' ? 'السيرة الذاتية — حمزة إبراهيم القاضي' : 'CV — Hamza Ibrahim Al-Qadi'}
+            {lang === 'ar' ? 'السيرة الذاتية — حمزة إبراهيم القاضي' : 'CV — Hamza Ibrahim Al-Qady'}
           </span>
 
           <div className="flex items-center gap-2">
@@ -116,7 +116,7 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
             {/* Header */}
             <header className="mb-5 text-center">
               <h2 className="text-2xl font-extrabold tracking-tight text-black sm:text-[28px]">
-                HAMZA IBRAHIM AL-QADI
+                HAMZA IBRAHIM AL-QADY
               </h2>
               <p className="mt-1 text-xs font-bold tracking-wide text-black sm:text-sm">
                 VISUAL IDENTITY DESIGNER | FRONTEND DEVELOPER
@@ -260,7 +260,7 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
             </section>
 
             <footer className="border-t border-[#D6D3CB] pt-3 text-center text-[10px] text-[#555555]">
-              Hamza Ibrahim Al-Qadi | Visual Identity Designer &amp; Frontend Developer
+              Hamza Ibrahim Al-Qady | Visual Identity Designer &amp; Frontend Developer
             </footer>
           </article>
         </div>

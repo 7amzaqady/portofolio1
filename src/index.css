@@ -382,6 +382,51 @@ html[lang='ar'] .name-sticker {
   transform: translateY(7px);
 }
 
+.wa-key-roll {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.35;
+}
+
+.wa-key-label {
+  grid-area: 1 / 1;
+  display: block;
+  transform: translateY(0%);
+  transition: transform 250ms ease;
+  will-change: transform;
+}
+
+.wa-key-label + .wa-key-label {
+  transform: translateY(100%);
+}
+
+.wa-key:hover .wa-key-label:first-child,
+.wa-key:focus-visible .wa-key-label:first-child {
+  transform: translateY(-100%);
+}
+
+.wa-key:hover .wa-key-label + .wa-key-label,
+.wa-key:focus-visible .wa-key-label + .wa-key-label {
+  transform: translateY(0%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-key-label {
+    transition: none;
+  }
+
+  .wa-key:hover .wa-key-label:first-child,
+  .wa-key:focus-visible .wa-key-label:first-child {
+    transform: translateY(0%);
+  }
+
+  .wa-key:hover .wa-key-label + .wa-key-label,
+  .wa-key:focus-visible .wa-key-label + .wa-key-label {
+    transform: translateY(100%);
+  }
+}
+
 /* ============================================================
    MIDDLE AREA: POSTER OR WINDOW (KEYS BELOW NEVER MOVE)
    ============================================================ */
@@ -2083,6 +2128,17 @@ html[lang='ar'] .open-cursor-disc {
   .work-thumb {
     width: 54px;
     height: 42px;
+  }
+}
+
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .kb-chassis { --k: min(12.2vw, 14.5svh, 118px); }
+  .cap-touch-label {
+    font-size: clamp(9px, calc(var(--k) * 0.1), 12px);
+    margin-inline: -10%;
+    max-width: 120%;
+    letter-spacing: -0.04em;
+    overflow: visible;
   }
 }
 
