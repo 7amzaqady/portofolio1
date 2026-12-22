@@ -56,6 +56,22 @@ export const COPY = {
     en: 'Sound off',
     ar: 'الصوت مغلق',
   },
+  themeToDark: {
+    en: 'Dark',
+    ar: 'داكن',
+  },
+  themeToLight: {
+    en: 'Light',
+    ar: 'فاتح',
+  },
+  themeToDarkAria: {
+    en: 'Switch to dark mode',
+    ar: 'التبديل إلى الوضع الداكن',
+  },
+  themeToLightAria: {
+    en: 'Switch to light mode',
+    ar: 'التبديل إلى الوضع الفاتح',
+  },
   openCursor: {
     en: 'Open',
     ar: 'افتح',

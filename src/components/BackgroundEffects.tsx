@@ -47,13 +47,13 @@ export function BackgroundEffects({ customPalette }: BackgroundEffectsProps) {
           <svg viewBox="0 0 68 68" width="54" height="54" fill="none">
             <path
               d="M36 9 L42 29 L62 35 L42 41 L36 61 L30 41 L10 35 L30 29 Z"
-              fill="#141414"
+              fill="var(--fx-stroke)"
               transform="translate(4 5)"
             />
             <path
               d="M32 6 L38 26 L58 32 L38 38 L32 58 L26 38 L6 32 L26 26 Z"
               fill="var(--shape-c)"
-              stroke="#141414"
+              stroke="var(--fx-stroke)"
               strokeWidth="3.5"
               strokeLinejoin="round"
             />
@@ -78,7 +78,7 @@ export function BackgroundEffects({ customPalette }: BackgroundEffectsProps) {
           <svg viewBox="0 0 84 44" width="70" height="36" fill="none">
             <path
               d="M8 31 L22 13 L36 31 L50 13 L64 31 L76 15"
-              stroke="#141414"
+              stroke="var(--fx-stroke)"
               strokeWidth="12"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -86,7 +86,7 @@ export function BackgroundEffects({ customPalette }: BackgroundEffectsProps) {
             />
             <path
               d="M8 29 L22 11 L36 29 L50 11 L64 29 L76 13"
-              stroke="#141414"
+              stroke="var(--fx-stroke)"
               strokeWidth="12"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -117,21 +117,21 @@ export function BackgroundEffects({ customPalette }: BackgroundEffectsProps) {
       >
         <div className="bg-shape-inner">
           <svg viewBox="0 0 64 64" width="48" height="48" fill="none">
-            <circle cx="34" cy="35" r="22" fill="#141414" />
+            <circle cx="34" cy="35" r="22" fill="var(--fx-stroke)" />
             <circle
               cx="30"
               cy="31"
               r="22"
               fill="var(--shape-c)"
-              stroke="#141414"
+              stroke="var(--fx-stroke)"
               strokeWidth="3.5"
             />
             <circle
               cx="30"
               cy="31"
               r="8"
-              fill="#FAF6EE"
-              stroke="#141414"
+              fill="var(--bg)"
+              stroke="var(--fx-stroke)"
               strokeWidth="3.5"
             />
           </svg>
@@ -157,13 +157,13 @@ export function BackgroundEffects({ customPalette }: BackgroundEffectsProps) {
           <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
             <path
               d="M25 8 H39 V25 H56 V39 H39 V56 H25 V39 H8 V25 H25 Z"
-              fill="#141414"
+              fill="var(--fx-stroke)"
               transform="translate(4 5)"
             />
             <path
               d="M23 6 H37 V23 H54 V37 H37 V54 H23 V37 H6 V23 H23 Z"
               fill="var(--shape-c)"
-              stroke="#141414"
+              stroke="var(--fx-stroke)"
               strokeWidth="3.5"
               strokeLinejoin="round"
             />
@@ -193,7 +193,7 @@ export function BackgroundEffects({ customPalette }: BackgroundEffectsProps) {
               height="34"
               rx="7"
               transform="rotate(45 33 33) translate(4 4)"
-              fill="#141414"
+              fill="var(--fx-stroke)"
             />
             <rect
               x="14"
@@ -203,7 +203,7 @@ export function BackgroundEffects({ customPalette }: BackgroundEffectsProps) {
               rx="7"
               transform="rotate(45 31 31)"
               fill="var(--shape-c)"
-              stroke="#141414"
+              stroke="var(--fx-stroke)"
               strokeWidth="3.5"
             />
           </svg>
@@ -225,15 +225,15 @@ export function BackgroundEffects({ customPalette }: BackgroundEffectsProps) {
       >
         <div className="bg-shape-inner">
           <svg viewBox="0 0 64 68" width="46" height="50" fill="none">
-            <rect x="10" y="10" width="46" height="50" rx="11" fill="#141414" />
+            <rect x="10" y="10" width="46" height="50" rx="11" fill="var(--fx-stroke)" />
             <rect
               x="6"
               y="6"
               width="46"
               height="50"
               rx="11"
-              fill="#141414"
-              stroke="#141414"
+              fill="var(--fx-stroke)"
+              stroke="var(--fx-stroke)"
               strokeWidth="3.5"
             />
             <rect
@@ -243,7 +243,7 @@ export function BackgroundEffects({ customPalette }: BackgroundEffectsProps) {
               height="36"
               rx="8"
               fill="var(--shape-c)"
-              stroke="#141414"
+              stroke="var(--fx-stroke)"
               strokeWidth="3"
             />
           </svg>

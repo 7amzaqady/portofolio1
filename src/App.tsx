@@ -8,6 +8,7 @@ import {
   type PointerEvent,
 } from 'react';
 import { flushSync } from 'react-dom';
+import { Moon, Sun } from 'lucide-react';
 import {
   COPY,
   WHATSAPP_URL,
@@ -42,8 +43,18 @@ import {
   NeoBrutalScribbleTransition,
   type NeoBrutalScribbleTransitionHandle,
 } from './components/NeoBrutalScribbleTransition';
-import { playKeyClick } from './utils/keySound';
 import { createLatestTransitionQueue } from './utils/reelNavigation';
+
+type Theme = 'light' | 'dark';
+const THEME_STORAGE_KEY = 'hq-theme';
+
+function readStoredTheme(): Theme {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
 
 interface ReelNavRequest {
   target: WindowId | null;
@@ -61,35 +72,6 @@ const KEY_ID_BY_WINDOW: Partial<Record<WindowId, PortfolioKeyId>> = PORTFOLIO_KE
   {} as Partial<Record<WindowId, PortfolioKeyId>>,
 );
 
-function SoundIcon({ on }: { on: boolean }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
-      {on ? (
-        <>
-          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-          <path d="M19 5a9.5 9.5 0 0 1 0 14" />
-        </>
-      ) : (
-        <>
-          <line x1="22" y1="9" x2="16" y2="15" />
-          <line x1="16" y1="9" x2="22" y2="15" />
-        </>
-      )}
-    </svg>
-  );
-}
-
 function PortfolioApp() {
   const initialLang = resolveInitialLanguage(
     window.location.search,
@@ -101,7 +83,7 @@ function PortfolioApp() {
   const [activePage, setActivePage] = useState<WindowId | null>(initialRoute);
   const [projectOrigin, setProjectOrigin] = useState<'work' | null>(null);
 
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [theme, setTheme] = useState<Theme>(() => readStoredTheme());
   const [downKeys, setDownKeys] = useState<ReadonlySet<PortfolioKeyId>>(() => new Set());
 
   // ChromaSnap live palette state (persisted in sessionStorage)
@@ -126,8 +108,6 @@ function PortfolioApp() {
   const langRef = useRef<Lang>(lang);
   langRef.current = lang;
 
-  const soundEnabledRef = useRef<boolean>(soundEnabled);
-  soundEnabledRef.current = soundEnabled;
 
   const shellRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -147,6 +127,15 @@ function PortfolioApp() {
       }
     };
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage quota or private mode restrictions
+    }
+  }, [theme]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -288,7 +277,6 @@ function PortfolioApp() {
       } else {
         setProjectOrigin(null);
       }
-      playKeyClick(soundEnabledRef.current);
       runReelTransition(targetId, { pushHistory: true, accentOverride });
     },
     [runReelTransition],
@@ -297,7 +285,6 @@ function PortfolioApp() {
   const returnToKeyboard = useCallback(() => {
     if (!activePageRef.current && !transitionQueueRef.current.isBusy()) return;
     setProjectOrigin(null);
-    playKeyClick(soundEnabledRef.current);
     runReelTransition(null, { pushHistory: true });
   }, [runReelTransition]);
 
@@ -313,7 +300,6 @@ function PortfolioApp() {
   );
 
   const handleResetColors = useCallback(() => {
-    playKeyClick(soundEnabledRef.current);
     setCustomPalette(null);
     saveStoredPalette(null);
     setHomeDropError(null);
@@ -329,7 +315,6 @@ function PortfolioApp() {
       try {
         const { palette, dataUrl, rgba } = await sampleImageFile(file, 1);
         handlePaletteExtracted(palette, dataUrl, rgba);
-        playKeyClick(soundEnabledRef.current);
       } catch {
         setHomeDropError(COPY.chromaTool.readError[langRef.current]);
         window.setTimeout(() => setHomeDropError(null), 3500);
@@ -393,17 +378,11 @@ function PortfolioApp() {
     shell.style.setProperty('--my', '0');
   }, []);
 
-  const toggleSound = useCallback(() => {
-    const next = !soundEnabledRef.current;
-    soundEnabledRef.current = next;
-    setSoundEnabled(next);
-    if (next) {
-      playKeyClick(true);
-    }
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
   const toggleLanguage = useCallback(() => {
-    playKeyClick(soundEnabledRef.current);
     setLang((prev) => (prev === 'en' ? 'ar' : 'en'));
   }, []);
 
@@ -579,17 +558,18 @@ function PortfolioApp() {
 
               <button
                 type="button"
-                className={`top-action-btn top-sound-btn${soundEnabled ? ' is-on' : ''}`}
-                onClick={toggleSound}
-                aria-pressed={soundEnabled}
-                aria-label={soundEnabled ? COPY.soundOn[lang] : COPY.soundOff[lang]}
-                title={soundEnabled ? COPY.soundOn[lang] : COPY.soundOff[lang]}
-                data-testid="sound-toggle-btn"
+                className="top-action-btn top-theme-btn"
+                onClick={toggleTheme}
+                aria-pressed={theme === 'dark'}
+                aria-label={theme === 'dark' ? COPY.themeToLightAria[lang] : COPY.themeToDarkAria[lang]}
+                title={theme === 'dark' ? COPY.themeToLightAria[lang] : COPY.themeToDarkAria[lang]}
+                data-testid="theme-toggle-btn"
               >
-                <SoundIcon on={soundEnabled} />
-                <span className="sound-label">
-                  {soundEnabled ? COPY.soundOn[lang] : COPY.soundOff[lang]}
-                </span>
+                {theme === 'dark' ? (
+                  <Sun size={18} strokeWidth={2.5} aria-hidden="true" />
+                ) : (
+                  <Moon size={18} strokeWidth={2.5} aria-hidden="true" />
+                )}
               </button>
 
               <a

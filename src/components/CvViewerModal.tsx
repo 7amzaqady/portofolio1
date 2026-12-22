@@ -57,17 +57,17 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
       aria-modal="true"
       aria-label={lang === 'ar' ? 'السيرة الذاتية' : 'Curriculum Vitae'}
       data-testid="cv-viewer-modal"
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#141414]/65 p-3 sm:p-6"
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-[var(--cv-overlay-scrim)] p-3 sm:p-6"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92dvh] w-full max-w-[820px] flex-col overflow-hidden rounded-xl border-4 border-[#141414] bg-[#FAF6EE] shadow-[8px_8px_0px_#141414]"
+        className="flex max-h-[92dvh] w-full max-w-[820px] flex-col overflow-hidden rounded-xl border-4 border-[var(--border)] bg-[var(--bg)] shadow-[8px_8px_0px_var(--shadow)]"
       >
         {/* Modal Toolbar */}
         <div
           dir={lang === 'ar' ? 'rtl' : 'ltr'}
-          className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#141414] bg-[#FFE066] px-4 py-3"
+          className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-[var(--border)] bg-[#FFE066] px-4 py-3"
         >
           <span className="font-bold text-sm sm:text-base text-[#141414]">
             {lang === 'ar' ? 'السيرة الذاتية — حمزة إبراهيم القاضي' : 'CV — Hamza Ibrahim Al-Qady'}
@@ -107,21 +107,21 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
         </div>
 
         {/* Crisp A4 CV Document Sheet (always LTR to match exact PDF layout) */}
-        <div className="overflow-y-auto bg-[#ECE7DC] p-3 sm:p-6">
+        <div className="overflow-y-auto bg-[var(--cv-backdrop)] p-3 sm:p-6">
           <article
             dir="ltr"
-            className="mx-auto w-full max-w-[740px] border-2 border-[#141414] bg-white px-5 py-7 text-[#141414] shadow-[5px_5px_0px_#141414] sm:px-10 sm:py-9"
+            className="mx-auto w-full max-w-[740px] border-2 border-[var(--border)] bg-[var(--cv-sheet-bg)] px-5 py-7 text-[var(--cv-sheet-ink)] shadow-[5px_5px_0px_var(--shadow)] sm:px-10 sm:py-9"
             style={{ fontFamily: "'DM Sans', Arial, Helvetica, sans-serif" }}
           >
             {/* Header */}
             <header className="mb-5 text-center">
-              <h2 className="text-2xl font-extrabold tracking-tight text-black sm:text-[28px]">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[var(--cv-heading)] sm:text-[28px]">
                 HAMZA IBRAHIM AL-QADY
               </h2>
-              <p className="mt-1 text-xs font-bold tracking-wide text-black sm:text-sm">
+              <p className="mt-1 text-xs font-bold tracking-wide text-[var(--cv-heading)] sm:text-sm">
                 VISUAL IDENTITY DESIGNER | FRONTEND DEVELOPER
               </p>
-              <p className="mt-1 text-[11.5px] text-[#222222] sm:text-xs">
+              <p className="mt-1 text-[11.5px] text-[var(--cv-contact)] sm:text-xs">
                 <a href="mailto:7amzaqady@gmail.com" className="hover:underline">
                   7amzaqady@gmail.com
                 </a>
@@ -134,34 +134,34 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
 
             {/* PROFILE */}
             <section className="mb-4">
-              <h3 className="mb-1.5 border-b border-[#141414] pb-0.5 text-xs font-bold uppercase tracking-wider text-black">
+              <h3 className="mb-1.5 border-b border-[var(--border)] pb-0.5 text-xs font-bold uppercase tracking-wider text-[var(--cv-heading)]">
                 PROFILE
               </h3>
-              <p className="text-[11.5px] leading-relaxed text-[#1E1E1E] sm:text-xs">
+              <p className="text-[11.5px] leading-relaxed text-[var(--cv-body)] sm:text-xs">
                 Visual Identity Designer and Frontend Developer with a technical background in Communications and Electronics Engineering. Experienced in logo and brand identity design, responsive web development, AI-assisted creative workflows, and technical education. Combines visual thinking with programming to create clear, practical, and polished digital experiences.
               </p>
             </section>
 
             {/* CORE SKILLS */}
             <section className="mb-4">
-              <h3 className="mb-1.5 border-b border-[#141414] pb-0.5 text-xs font-bold uppercase tracking-wider text-black">
+              <h3 className="mb-1.5 border-b border-[var(--border)] pb-0.5 text-xs font-bold uppercase tracking-wider text-[var(--cv-heading)]">
                 CORE SKILLS
               </h3>
-              <div className="space-y-1.5 text-[11.5px] leading-snug text-[#1E1E1E] sm:text-xs">
+              <div className="space-y-1.5 text-[11.5px] leading-snug text-[var(--cv-body)] sm:text-xs">
                 <div>
-                  <p className="font-bold text-black">Brand &amp; Visual Identity</p>
+                  <p className="font-bold text-[var(--cv-heading)]">Brand &amp; Visual Identity</p>
                   <p>Logo Design, Visual Identity Systems, Adobe Illustrator, Typography, Color Systems</p>
                 </div>
                 <div>
-                  <p className="font-bold text-black">Frontend Development</p>
+                  <p className="font-bold text-[var(--cv-heading)]">Frontend Development</p>
                   <p>HTML5, CSS3, JavaScript (ES6+), React, Responsive Web Design, REST API Integration, Git/GitHub</p>
                 </div>
                 <div>
-                  <p className="font-bold text-black">Creative Technology</p>
+                  <p className="font-bold text-[var(--cv-heading)]">Creative Technology</p>
                   <p>AI-assisted Design &amp; Development, Rapid Prototyping, Problem Solving</p>
                 </div>
                 <div>
-                  <p className="font-bold text-black">Professional Strengths</p>
+                  <p className="font-bold text-[var(--cv-heading)]">Professional Strengths</p>
                   <p>Team Collaboration, Adaptability, Composure Under Pressure, Clear Communication, Reliability, Fast Learning</p>
                 </div>
               </div>
@@ -169,12 +169,12 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
 
             {/* EXPERIENCE */}
             <section className="mb-4">
-              <h3 className="mb-1.5 border-b border-[#141414] pb-0.5 text-xs font-bold uppercase tracking-wider text-black">
+              <h3 className="mb-1.5 border-b border-[var(--border)] pb-0.5 text-xs font-bold uppercase tracking-wider text-[var(--cv-heading)]">
                 EXPERIENCE
               </h3>
-              <div className="space-y-2.5 text-[11.5px] leading-snug text-[#1E1E1E] sm:text-xs">
+              <div className="space-y-2.5 text-[11.5px] leading-snug text-[var(--cv-body)] sm:text-xs">
                 <div>
-                  <p className="text-black">
+                  <p className="text-[var(--cv-heading)]">
                     <span className="font-bold">TMAKIN FOUNDATION - SYRIA</span> | Trainer &amp; Co-Founder | 2025 - Present
                   </p>
                   <ul className="mt-0.5 list-disc space-y-0.5 pl-4">
@@ -183,7 +183,7 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
                   </ul>
                 </div>
                 <div>
-                  <p className="text-black">
+                  <p className="text-[var(--cv-heading)]">
                     <span className="font-bold">BADR AL-DIN AL-HUSAYNI SCHOOL - SYRIA</span> | IT &amp; Robotics Instructor | 2024 - 2025
                   </p>
                   <ul className="mt-0.5 list-disc space-y-0.5 pl-4">
@@ -193,7 +193,7 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
                   </ul>
                 </div>
                 <div>
-                  <p className="text-black">
+                  <p className="text-[var(--cv-heading)]">
                     <span className="font-bold">TAKAFUL AL-SHAM ORGANIZATION - SYRIA</span> | Field Volunteer | 2025
                   </p>
                   <ul className="mt-0.5 list-disc space-y-0.5 pl-4">
@@ -205,17 +205,17 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
 
             {/* SELECTED PROJECTS */}
             <section className="mb-4">
-              <h3 className="mb-1.5 border-b border-[#141414] pb-0.5 text-xs font-bold uppercase tracking-wider text-black">
+              <h3 className="mb-1.5 border-b border-[var(--border)] pb-0.5 text-xs font-bold uppercase tracking-wider text-[var(--cv-heading)]">
                 SELECTED PROJECTS
               </h3>
-              <div className="space-y-1 text-[11.5px] leading-snug text-[#1E1E1E] sm:text-xs">
-                <p className="font-bold text-black">
+              <div className="space-y-1 text-[11.5px] leading-snug text-[var(--cv-body)] sm:text-xs">
+                <p className="font-bold text-[var(--cv-heading)]">
                   Visit my Portfolio:{' '}
                   <a
                     href="https://7amzaqady.github.io/portofolio1/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0B4F9E] underline"
+                    className="text-[var(--cv-link)] underline"
                   >
                     https://7amzaqady.github.io/portofolio1/
                   </a>
@@ -230,11 +230,11 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
 
             {/* EDUCATION */}
             <section className="mb-4">
-              <h3 className="mb-1.5 border-b border-[#141414] pb-0.5 text-xs font-bold uppercase tracking-wider text-black">
+              <h3 className="mb-1.5 border-b border-[var(--border)] pb-0.5 text-xs font-bold uppercase tracking-wider text-[var(--cv-heading)]">
                 EDUCATION
               </h3>
-              <div className="text-[11.5px] leading-snug text-[#1E1E1E] sm:text-xs">
-                <p className="text-black">
+              <div className="text-[11.5px] leading-snug text-[var(--cv-body)] sm:text-xs">
+                <p className="text-[var(--cv-heading)]">
                   <span className="font-bold">DAMASCUS UNIVERSITY - MECHANICAL &amp; ELECTRICAL ENGINEERING FACULTY</span> | Third-year Communications &amp; Electronics Engineering | Sep 2023 - Present
                 </p>
                 <ul className="mt-0.5 list-disc space-y-0.5 pl-4">
@@ -246,20 +246,20 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
 
             {/* CERTIFICATIONS & LANGUAGES */}
             <section className="mb-5">
-              <h3 className="mb-1.5 border-b border-[#141414] pb-0.5 text-xs font-bold uppercase tracking-wider text-black">
+              <h3 className="mb-1.5 border-b border-[var(--border)] pb-0.5 text-xs font-bold uppercase tracking-wider text-[var(--cv-heading)]">
                 CERTIFICATIONS &amp; LANGUAGES
               </h3>
-              <ul className="list-disc space-y-0.5 pl-4 text-[11.5px] leading-snug text-[#1E1E1E] sm:text-xs">
+              <ul className="list-disc space-y-0.5 pl-4 text-[11.5px] leading-snug text-[var(--cv-body)] sm:text-xs">
                 <li>International Computer Driving Licence (ICDL).</li>
                 <li>Training in AI-assisted website and application creation.</li>
                 <li>Training in visual identity design and creation.</li>
               </ul>
-              <p className="mt-1.5 text-[11.5px] text-[#1E1E1E] sm:text-xs">
-                <span className="font-bold text-black">Languages:</span> Arabic - Native | English - B2 (Upper-Intermediate)
+              <p className="mt-1.5 text-[11.5px] text-[var(--cv-body)] sm:text-xs">
+                <span className="font-bold text-[var(--cv-heading)]">Languages:</span> Arabic - Native | English - B2 (Upper-Intermediate)
               </p>
             </section>
 
-            <footer className="border-t border-[#D6D3CB] pt-3 text-center text-[10px] text-[#555555]">
+            <footer className="border-t border-[var(--cv-divider)] pt-3 text-center text-[10px] text-[var(--cv-footer)]">
               Hamza Ibrahim Al-Qady | Visual Identity Designer &amp; Frontend Developer
             </footer>
           </article>

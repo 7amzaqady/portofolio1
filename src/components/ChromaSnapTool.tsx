@@ -236,8 +236,8 @@ export function ChromaSnapTool({
         {customPalette && (
           <button
             type="button"
-            className="brutal-btn brutal-btn-sm"
-            style={{ '--btn-bg': '#FAF6EE' } as CSSProperties}
+            className="brutal-btn brutal-btn-sm chroma-reset-btn"
+            style={{ '--btn-bg': 'var(--paper)' } as CSSProperties}
             onClick={onResetColors}
             data-testid="chromasnap-reset-btn"
           >

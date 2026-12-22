@@ -82,14 +82,14 @@ export function PortfolioWord({
             >
               <path
                 d="M2 7 H14 L37 42"
-                stroke="#141414"
+                stroke="var(--ink)"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
                 d="M28 41.5 L37.5 42.5 L37.5 33"
-                stroke="#141414"
+                stroke="var(--ink)"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
