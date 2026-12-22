@@ -412,18 +412,12 @@ html[lang='ar'] .name-sticker {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wa-key {
+    animation: none;
+  }
+
   .wa-key-label {
     transition: none;
-  }
-
-  .wa-key:hover .wa-key-label:first-child,
-  .wa-key:focus-visible .wa-key-label:first-child {
-    transform: translateY(0%);
-  }
-
-  .wa-key:hover .wa-key-label + .wa-key-label,
-  .wa-key:focus-visible .wa-key-label + .wa-key-label {
-    transform: translateY(100%);
   }
 }
 
