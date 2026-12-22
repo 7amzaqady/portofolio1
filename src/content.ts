@@ -76,6 +76,10 @@ export const COPY = {
     en: 'Back to keyboard',
     ar: 'رجوع للكيبورد',
   },
+  backToWork: {
+    en: 'Back to work',
+    ar: 'رجوع للأعمال',
+  },
   keyboardLabel: {
     en: 'Keyboard',
     ar: 'الكيبورد',

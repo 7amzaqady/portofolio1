@@ -16,6 +16,7 @@ import { ChromaSnapTool } from './ChromaSnapTool';
 interface ProjectPageProps {
   projectId: ProjectWindowId;
   lang: Lang;
+  backLabel?: string;
   onRequestClose: () => void;
   onSelectProject: (nextId: WindowId) => void;
   onToggleLanguage: () => void;
@@ -29,6 +30,7 @@ interface ProjectPageProps {
 export function ProjectPage({
   projectId,
   lang,
+  backLabel,
   onRequestClose,
   onSelectProject,
   onToggleLanguage,
@@ -349,7 +351,7 @@ export function ProjectPage({
             data-testid="project-back-btn"
           >
             <span aria-hidden="true">↑</span>
-            <span>{COPY.backToKeyboard[lang]}</span>
+            <span>{backLabel ?? COPY.backToKeyboard[lang]}</span>
           </button>
 
           <div className="page-top-utils">

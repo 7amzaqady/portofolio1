@@ -449,13 +449,12 @@ export function SectionPage({
                   style={{ backgroundColor: KEY_BY_WINDOW.blooms.color }}
                   aria-hidden="true"
                 >
-                  ↓
+                  {lang === 'ar' ? '↖' : '↗'}
                 </span>
               </div>
               <p className="sp-work-meta">
                 <span>{blooms.role[lang]}</span>
-                <span aria-hidden="true">·</span>
-                <span>{blooms.status[lang]}</span>
+                <span className="sp-work-status">{blooms.status[lang]}</span>
               </p>
               <p className="sp-work-line">{blooms.line[lang]}</p>
             </div>
@@ -490,13 +489,12 @@ export function SectionPage({
                   style={{ backgroundColor: KEY_BY_WINDOW.qantra.color }}
                   aria-hidden="true"
                 >
-                  ↓
+                  {lang === 'ar' ? '↖' : '↗'}
                 </span>
               </div>
               <p className="sp-work-meta">
                 <span>{qantra.role[lang]}</span>
-                <span aria-hidden="true">·</span>
-                <span>{qantra.status[lang]}</span>
+                <span className="sp-work-status">{qantra.status[lang]}</span>
               </p>
               <p className="sp-work-line">{qantra.line[lang]}</p>
             </div>
@@ -527,13 +525,12 @@ export function SectionPage({
                   style={{ backgroundColor: KEY_BY_WINDOW.chromasnap.color }}
                   aria-hidden="true"
                 >
-                  ↓
+                  {lang === 'ar' ? '↖' : '↗'}
                 </span>
               </div>
               <p className="sp-work-meta">
                 <span>{chroma.role[lang]}</span>
-                <span aria-hidden="true">·</span>
-                <span>{chroma.status[lang]}</span>
+                <span className="sp-work-status">{chroma.status[lang]}</span>
               </p>
               <p className="sp-work-line">{chroma.line[lang]}</p>
             </div>

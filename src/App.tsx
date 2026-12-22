@@ -99,6 +99,7 @@ function PortfolioApp() {
 
   const [lang, setLang] = useState<Lang>(initialLang);
   const [activePage, setActivePage] = useState<WindowId | null>(initialRoute);
+  const [projectOrigin, setProjectOrigin] = useState<'work' | null>(null);
 
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [downKeys, setDownKeys] = useState<ReadonlySet<PortfolioKeyId>>(() => new Set());
@@ -278,6 +279,15 @@ function PortfolioApp() {
 
   const navigateToPage = useCallback(
     (targetId: WindowId, accentOverride?: string) => {
+      if (isProjectWindow(targetId)) {
+        if (activePageRef.current === 'work') {
+          setProjectOrigin('work');
+        } else if (!isProjectWindow(activePageRef.current)) {
+          setProjectOrigin(null);
+        }
+      } else {
+        setProjectOrigin(null);
+      }
       playKeyClick(soundEnabledRef.current);
       runReelTransition(targetId, { pushHistory: true, accentOverride });
     },
@@ -286,6 +296,7 @@ function PortfolioApp() {
 
   const returnToKeyboard = useCallback(() => {
     if (!activePageRef.current && !transitionQueueRef.current.isBusy()) return;
+    setProjectOrigin(null);
     playKeyClick(soundEnabledRef.current);
     runReelTransition(null, { pushHistory: true });
   }, [runReelTransition]);
@@ -623,11 +634,19 @@ function PortfolioApp() {
     }
 
     if (isProjectWindow(activePage)) {
+      const handleProjectBack = () => {
+        if (projectOrigin === 'work') {
+          navigateToPage('work');
+        } else {
+          returnToKeyboard();
+        }
+      };
       return (
         <ProjectPage
           projectId={activePage}
           lang={lang}
-          onRequestClose={returnToKeyboard}
+          backLabel={projectOrigin === 'work' ? COPY.backToWork[lang] : COPY.backToKeyboard[lang]}
+          onRequestClose={handleProjectBack}
           onSelectProject={(nextId) => navigateToPage(nextId)}
           onToggleLanguage={toggleLanguage}
           customPalette={customPalette}
