@@ -221,8 +221,9 @@ export function CvViewerModal({ open, lang, onClose }: CvViewerModalProps) {
                   </a>
                 </p>
                 <ul className="list-disc space-y-0.5 pl-4">
-                  <li>Visual Identity Projects - Logo systems, visual identity directions, typography and color systems, and supporting brand applications.</li>
-                  <li>Frontend Web Projects - Responsive web interfaces built with HTML, CSS, JavaScript, and React, combining visual design with frontend implementation.</li>
+                  <li>Qantra: visual identity and art direction for a Damascus reading space (concept project; existing logo).</li>
+                  <li>Blooms: bookstore identity built from one redrawn mark (self-initiated concept).</li>
+                  <li>ChromaSnap: browser tool that extracts five colors from a photo; images stay on the device.</li>
                 </ul>
               </div>
             </section>
