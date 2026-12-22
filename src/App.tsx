@@ -540,7 +540,12 @@ function PortfolioApp() {
                 onClick={() => navigateToPage('profile')}
                 aria-label={COPY.name[lang]}
               >
-                {COPY.name[lang]}
+                <span className="wa-key-roll">
+                  <span className="wa-key-label">{COPY.name[lang]}</span>
+                  <span className="wa-key-label" aria-hidden="true">
+                    {COPY.name[lang]}
+                  </span>
+                </span>
               </button>
 
               {customPalette && (
@@ -562,8 +567,14 @@ function PortfolioApp() {
                 className="top-action-btn"
                 onClick={() => navigateToPage('work')}
                 data-testid="work-toggle-btn"
+                aria-label={COPY.workButton[lang]}
               >
-                {COPY.workButton[lang]}
+                <span className="wa-key-roll">
+                  <span className="wa-key-label">{COPY.workButton[lang]}</span>
+                  <span className="wa-key-label" aria-hidden="true">
+                    {COPY.workButton[lang]}
+                  </span>
+                </span>
               </button>
 
               <button

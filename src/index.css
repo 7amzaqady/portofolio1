@@ -236,6 +236,9 @@ a:focus-visible {
 }
 
 .name-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--paper);
   color: var(--ink);
   border: 3px solid var(--ink);
@@ -414,7 +417,11 @@ html[lang='ar'] .name-sticker {
 }
 
 .wa-key:hover .wa-key-label,
-.wa-key:focus-visible .wa-key-label {
+.wa-key:focus-visible .wa-key-label,
+.name-sticker:hover .wa-key-label,
+.name-sticker:focus-visible .wa-key-label,
+.top-action-btn:hover .wa-key-label,
+.top-action-btn:focus-visible .wa-key-label {
   transform: translateY(-100%);
 }
 
